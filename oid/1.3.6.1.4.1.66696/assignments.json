@@ -1,0 +1,193 @@
+{
+  "$schema": "../../schemas/pen.schema.json#/$defs/assignmentFile",
+  "assignments": [
+    {
+      "oid": "1.3.6.1.4.1.66696.1",
+      "name": "directory",
+      "type": "arc",
+      "description": "Directory",
+      "status": "active"
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.1",
+      "name": "affiliation",
+      "type": "arc",
+      "description": "Affiliation records",
+      "status": "active",
+      "ldif": "affiliation_record.ldif"
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.1.1",
+      "name": "affiliation-attributeTypes",
+      "type": "arc",
+      "description": "Attribute types for affiliation records",
+      "status": "active"
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.1.1.1",
+      "name": "affiliationStartDate",
+      "type": "attributeType",
+      "description": "The date when an affiliation begins",
+      "status": "active",
+      "ldap": {
+        "equality": "generalizedTimeMatch",
+        "ordering": "generalizedTimeOrderingMatch",
+        "syntax": "1.3.6.1.4.1.1466.115.121.1.24",
+        "singleValue": true,
+        "origin": "Chukyo University Terminal"
+      }
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.1.1.2",
+      "name": "affiliationEndDate",
+      "type": "attributeType",
+      "description": "The date when an affiliation ends",
+      "status": "active",
+      "ldap": {
+        "equality": "generalizedTimeMatch",
+        "ordering": "generalizedTimeOrderingMatch",
+        "syntax": "1.3.6.1.4.1.1466.115.121.1.24",
+        "singleValue": true,
+        "origin": "Chukyo University Terminal"
+      }
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.1.2",
+      "name": "affiliation-objectClasses",
+      "type": "arc",
+      "description": "Object classes for affiliation records",
+      "status": "active"
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.1.2.1",
+      "name": "affiliationRecord",
+      "type": "objectClass",
+      "description": "A record of a person affiliation",
+      "status": "active",
+      "ldap": {
+        "sup": "top",
+        "kind": "AUXILIARY",
+        "must": [
+          "affiliationStartDate"
+        ],
+        "may": [
+          "affiliationEndDate"
+        ],
+        "origin": "Chukyo University Terminal"
+      }
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.2",
+      "name": "membership",
+      "type": "arc",
+      "description": "Membership information",
+      "status": "active",
+      "ldif": "cut_member.ldif"
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.2.1",
+      "name": "membership-attributeTypes",
+      "type": "arc",
+      "description": "Attribute types for membership information",
+      "status": "active"
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.2.1.1",
+      "name": "cutMembershipStatus",
+      "type": "attributeType",
+      "description": "Membership status in Chukyo University Terminal",
+      "status": "active",
+      "ldap": {
+        "equality": "caseIgnoreMatch",
+        "substr": "caseIgnoreSubstringsMatch",
+        "syntax": "1.3.6.1.4.1.1466.115.121.1.15",
+        "singleValue": true,
+        "origin": "Chukyo University Terminal"
+      }
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.2.2",
+      "name": "membership-objectClasses",
+      "type": "arc",
+      "description": "Object classes for membership information",
+      "status": "active"
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.2.2.1",
+      "name": "cutMember",
+      "type": "objectClass",
+      "description": "Membership information for Chukyo University Terminal",
+      "status": "active",
+      "ldap": {
+        "sup": "top",
+        "kind": "AUXILIARY",
+        "may": [
+          "cutMembershipStatus"
+        ],
+        "origin": "Chukyo University Terminal"
+      }
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.3",
+      "name": "roleRelation",
+      "type": "arc",
+      "description": "Role relations",
+      "status": "active",
+      "ldif": "role-relation.ldif"
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.3.1",
+      "name": "roleRelation-attributeTypes",
+      "type": "arc",
+      "description": "Attribute types for role relations",
+      "status": "active"
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.3.1.1",
+      "name": "superiorRole",
+      "type": "attributeType",
+      "description": "DN of the superior organizational role",
+      "status": "active",
+      "ldap": {
+        "equality": "distinguishedNameMatch",
+        "syntax": "1.3.6.1.4.1.1466.115.121.1.12",
+        "origin": "Chukyo University Terminal"
+      }
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.3.1.2",
+      "name": "deputyOfRole",
+      "type": "attributeType",
+      "description": "DN of the organizational role this role acts as deputy for",
+      "status": "active",
+      "ldap": {
+        "equality": "distinguishedNameMatch",
+        "syntax": "1.3.6.1.4.1.1466.115.121.1.12",
+        "origin": "Chukyo University Terminal"
+      }
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.3.2",
+      "name": "roleRelation-objectClasses",
+      "type": "arc",
+      "description": "Object classes for role relations",
+      "status": "active"
+    },
+    {
+      "oid": "1.3.6.1.4.1.66696.1.3.2.1",
+      "name": "organizationalRoleRelation",
+      "type": "objectClass",
+      "description": "Definition of organizational role relations",
+      "status": "active",
+      "ldap": {
+        "sup": "top",
+        "kind": "AUXILIARY",
+        "may": [
+          "superiorRole",
+          "deputyOfRole"
+        ],
+        "origin": "Chukyo University Terminal"
+      }
+    }
+  ]
+}
