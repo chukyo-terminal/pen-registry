@@ -9,6 +9,7 @@
 │   ├── 1    affiliation
 │   ├── 2    membership
 │   ├── 3    roleRelation
+│   ├── 4    externalAccount
 │   └── <feature>    one number per feature, divided by kind below
 │       ├── 1    attributeTypes
 │       ├── 2    objectClasses
